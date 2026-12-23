@@ -23,7 +23,7 @@ body{font-family:var(--cuerpo);color:var(--texto);line-height:1.65;font-size:1.0
 h1,h2,h3{font-family:var(--titulo);line-height:1.15;font-weight:700;color:var(--navy)}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--azul);outline-offset:3px}
-.oscuro :focus-visible,footer :focus-visible{outline-color:var(--oro)}
+footer :focus-visible{outline-color:var(--oro)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 
 header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #dde3ee}
@@ -55,12 +55,15 @@ nav a:hover{color:var(--azul)}
 .btn.borde:hover{background:var(--navy);color:#fff}
 
 .hero{background:var(--claro);padding:48px 0}
-.hero .wrap{display:grid;gap:28px;align-items:center}
+.hero .wrap{display:grid;gap:28px;align-items:center;grid-template-areas:"texto" "logo" "acciones"}
+.hero .texto{grid-area:texto}
+.hero .acciones{grid-area:acciones}
+.hero img{grid-area:logo}
 .hero h1{font-size:clamp(2rem,6vw,3.2rem)}
-.hero p{margin:18px 0 28px;max-width:42ch;font-size:1.15rem;color:#3a4a60}
+.hero p{margin:18px 0 0;max-width:42ch;font-size:1.15rem;color:#3a4a60}
 .hero .acciones{display:flex;flex-wrap:wrap;gap:12px}
 .hero img{width:100%;max-width:400px;height:auto;justify-self:center;mix-blend-mode:multiply}
-@media (min-width:860px){.hero{padding:72px 0}.hero .wrap{grid-template-columns:1.15fr .85fr}}
+@media (min-width:860px){.hero{padding:72px 0}.hero .wrap{grid-template-columns:1.15fr .85fr;grid-template-areas:"texto logo" "acciones logo";grid-template-rows:auto auto;align-content:center;row-gap:28px}.hero .texto{align-self:end}.hero .acciones{align-self:start}}
 
 section{padding:72px 0}
 h2{font-size:clamp(1.8rem,5vw,2.4rem);margin-bottom:18px}
@@ -68,14 +71,21 @@ h2::after{content:"";display:block;width:56px;height:5px;background:var(--oro);m
 .nosotros p{max-width:760px}
 .nosotros p+p{margin-top:12px}
 
-.oscuro{background:var(--navy);color:#fff}
-.oscuro h2{color:#fff}
-.paneles{display:grid;gap:22px;margin-top:32px}
-@media (min-width:860px){.paneles{grid-template-columns:1fr 1fr}}
-.panel{border:1px solid rgba(194,154,84,.5);border-top:5px solid var(--oro);border-radius:4px;padding:32px 28px;background:rgba(255,255,255,.04)}
-.panel svg{width:44px;height:44px;fill:none;stroke:var(--oro);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:18px}
-.panel h3{font-size:1.3rem;color:#fff;margin-bottom:10px}
-.panel p{color:#cfd8e6;max-width:46ch}
+.servicios{padding:0}
+.servicios-cab{background:var(--claro);padding:72px 0 40px}
+.servicios-cab h2{margin-bottom:0}
+.bloques{display:grid}
+@media (min-width:860px){.bloques{grid-template-columns:1fr 1fr}}
+.bloque{position:relative;overflow:hidden;color:#fff;padding:56px 0 64px}
+.bloque.a{background:var(--navy)}
+.bloque.b{background:#143596}
+.bloque .interior{position:relative;z-index:1;padding:0 20px;max-width:540px;margin:0 auto}
+.bloque.a .interior{margin-left:auto}
+@media (min-width:860px){.bloque{padding:72px 0 80px}.bloque.a .interior{margin-right:0;padding-right:48px}.bloque.b .interior{margin-left:0;padding-left:48px}}
+.bloque h3{font-size:clamp(1.5rem,3.4vw,2rem);font-weight:800;color:#fff;margin-bottom:18px}
+.bloque h3::after{content:"";display:block;width:48px;height:4px;background:var(--oro);margin-top:16px;border-radius:2px}
+.bloque p{color:#d6dff0;max-width:42ch;font-size:1.1rem}
+.bloque svg{position:absolute;right:-28px;bottom:-40px;width:190px;height:190px;fill:none;stroke:var(--oro);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;opacity:.15;pointer-events:none}
 
 .contacto{min-height:calc(100vh - 16px - var(--pie));min-height:calc(100dvh - 16px - var(--pie))}
 .contacto dl{display:grid;gap:22px;margin-top:28px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
@@ -109,15 +119,15 @@ footer .wrap{width:100%}
 <main>
 <section class="hero" id="inicio">
  <div class="wrap">
-  <div>
+  <div class="texto">
    <h1>Consultoría que le da dirección a tu negocio</h1>
    <p>Te acompañamos en la administración de tu empresa y en tus operaciones de comercio al por mayor.</p>
-   <div class="acciones">
-    <a class="btn lleno" href="mailto:contacto@lewystik.com?subject=Quiero%20m%C3%A1s%20informaci%C3%B3n">Escríbenos por correo</a>
-    <a class="btn borde" href="#servicios">Ver servicios</a>
-   </div>
   </div>
   <img src="logo.jpg" alt="Logotipo de Lewystik, servicios de consultoría">
+  <div class="acciones">
+   <a class="btn lleno" href="mailto:contacto@lewystik.com?subject=Quiero%20m%C3%A1s%20informaci%C3%B3n">Escríbenos por correo</a>
+   <a class="btn borde" href="#servicios">Ver servicios</a>
+  </div>
  </div>
 </section>
 
@@ -130,21 +140,23 @@ footer .wrap{width:100%}
  </div>
 </section>
 
-<section class="oscuro" id="servicios">
- <div class="wrap">
-  <h2>Servicios</h2>
-  <div class="paneles">
-   <article class="panel">
-    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42h36"/><rect x="9" y="26" width="7" height="16"/><rect x="21" y="16" width="7" height="26"/><rect x="33" y="6" width="7" height="36"/></svg>
+<section class="servicios" id="servicios">
+ <div class="servicios-cab"><div class="wrap"><h2>Servicios</h2></div></div>
+ <div class="bloques">
+  <article class="bloque a">
+   <div class="interior">
     <h3>Consultoría en administración</h3>
     <p>Revisamos cómo funciona tu negocio y te ayudamos a ordenar procesos, recursos y decisiones.</p>
-   </article>
-   <article class="panel">
-    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 8 14v20l16 8 16-8V14z"/><path d="M8 14l16 8 16-8M24 22v20"/></svg>
+   </div>
+   <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42h36"/><rect x="9" y="26" width="7" height="16"/><rect x="21" y="16" width="7" height="26"/><rect x="33" y="6" width="7" height="36"/></svg>
+  </article>
+  <article class="bloque b">
+   <div class="interior">
     <h3>Intermediación de comercio al por mayor</h3>
     <p>Conectamos a compradores y proveedores para que las operaciones al mayoreo se concreten con claridad.</p>
-   </article>
-  </div>
+   </div>
+   <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 8 14v20l16 8 16-8V14z"/><path d="M8 14l16 8 16-8M24 22v20"/></svg>
+  </article>
  </div>
 </section>
 
