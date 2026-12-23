@@ -83,6 +83,9 @@ h2::after{content:"";display:block;width:56px;height:5px;background:var(--oro);m
 .contacto dd a{text-decoration:none;overflow-wrap:anywhere}
 .contacto dd a:hover{color:var(--azul);text-decoration:underline}
 
+.copiar{margin-top:6px;background:none;border:1px solid var(--azul);color:var(--azul);border-radius:6px;padding:4px 12px;font:500 .9rem var(--cuerpo);cursor:pointer}
+.copiar:hover{background:var(--azul);color:#fff}
+
 footer{background:var(--navy);color:#dbe3ef;min-height:var(--pie);display:flex;align-items:center;border-top:3px solid var(--oro);font-size:1rem;text-align:center}
 footer .wrap{width:100%}
 </style>
@@ -110,8 +113,8 @@ footer .wrap{width:100%}
    <h1>Consultoría que le da dirección a tu negocio</h1>
    <p>Te acompañamos en la administración de tu empresa y en tus operaciones de comercio al por mayor.</p>
    <div class="acciones">
-    <a class="btn lleno" href="#servicios">Ver servicios</a>
-    <a class="btn borde" href="#contacto">Contacto</a>
+    <a class="btn lleno" href="mailto:contacto@lewystik.com?subject=Quiero%20m%C3%A1s%20informaci%C3%B3n">Escríbenos por correo</a>
+    <a class="btn borde" href="#servicios">Ver servicios</a>
    </div>
   </div>
   <img src="logo.jpg" alt="Logotipo de Lewystik, servicios de consultoría">
@@ -145,13 +148,14 @@ footer .wrap{width:100%}
  </div>
 </section>
 
-<!-- TODO: agregar correo cuando esté definido -->
+<!-- TODO: agregar redes sociales o WhatsApp si llegan a existir -->
 <section class="contacto" id="contacto">
  <div class="wrap">
   <h2>Contacto</h2>
   <p>Cuéntanos qué necesitas y te responderemos.</p>
   <dl>
    <div><dt>Teléfono</dt><dd><a href="tel:+523311581734">33 1158 1734</a></dd></div>
+   <div><dt>Correo</dt><dd><a href="mailto:contacto@lewystik.com?subject=Quiero%20m%C3%A1s%20informaci%C3%B3n">contacto@lewystik.com</a><br><button type="button" class="copiar" data-copiar="contacto@lewystik.com">Copiar correo</button></dd></div>
    <div><dt>Dirección</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Carretera+Oriente+26+Ajijic+Centro+Chapala+Jalisco" target="_blank" rel="noopener">Carretera Oriente 26, Int. 204,<br>Col. Ajijic Centro, Chapala, Jalisco</a></dd></div>
   </dl>
  </div>
@@ -166,6 +170,11 @@ footer .wrap{width:100%}
 const b=document.querySelector('.menu'),n=document.getElementById('nav');
 b.addEventListener('click',()=>{const o=n.classList.toggle('abierto');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')});
 n.addEventListener('click',e=>{if(e.target.tagName==='A'){n.classList.remove('abierto');b.setAttribute('aria-expanded',false);b.setAttribute('aria-label','Abrir menú')}});
+document.querySelectorAll('.copiar').forEach(c=>c.addEventListener('click',()=>{
+ const t=c.dataset.copiar,ok=()=>{c.textContent='Copiado';setTimeout(()=>c.textContent='Copiar correo',2000)};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,()=>{})}
+ else{const i=document.createElement('input');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy');ok()}catch(e){}i.remove()}
+}));
 </script>
 </body>
 </html>
